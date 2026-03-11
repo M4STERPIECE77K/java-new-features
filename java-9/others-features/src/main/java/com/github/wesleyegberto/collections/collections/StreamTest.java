@@ -9,7 +9,7 @@ import static java.util.stream.Collectors.toList;
 
 public class StreamTest {
     public static void main(String[] args) {
-        Stream shouldBeEmpty = Stream.ofNullable(null);
+        Stream<Object> shouldBeEmpty = Stream.ofNullable(null);
 
         // Won't print anything
         shouldBeEmpty.forEach(System.out::println);

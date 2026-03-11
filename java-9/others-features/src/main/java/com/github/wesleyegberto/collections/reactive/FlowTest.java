@@ -1,6 +1,5 @@
 package com.github.wesleyegberto.collections.reactive;
 
-import java.util.concurrent.Flow;
 import java.util.concurrent.Flow.Subscriber;
 import java.util.concurrent.Flow.Subscription;
 import java.util.concurrent.SubmissionPublisher;

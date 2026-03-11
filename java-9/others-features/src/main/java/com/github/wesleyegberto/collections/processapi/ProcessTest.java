@@ -8,7 +8,7 @@ public class ProcessTest {
 		System.out.println("Main pid: " + process.pid());
 		System.out.println("Main user: " + process.info().user().orElse("Unknown"));
 		
-		Process sleepy = Runtime.getRuntime().exec("sleep 60s");
+		Process sleepy = new ProcessBuilder("sleep", "60s").start();
 		System.out.println("Sleepy pid: " + sleepy.pid());
 		
 		System.out.println("Destroying sleepy");

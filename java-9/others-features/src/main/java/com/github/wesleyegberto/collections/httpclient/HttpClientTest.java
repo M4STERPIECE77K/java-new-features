@@ -2,7 +2,7 @@ package com.github.wesleyegberto.collections.httpclient;
 
 import java.io.IOException;
 import java.net.URI;
-import jdk.incubator.http.*;
+import java.net.http.*;
 
 public class HttpClientTest {
 	public static void main(String[] args) throws IOException, InterruptedException {
@@ -12,13 +12,13 @@ public class HttpClientTest {
 			.build();
 		
 		String syncResponse = HttpClient.newHttpClient()
-			.send(request, HttpResponse.BodyHandler.asString())
+			.send(request, HttpResponse.BodyHandlers.ofString())
 			.body();
 		
 		System.out.println("Sync response: " + syncResponse);
 		
 		HttpClient.newHttpClient()
-		.sendAsync(request, HttpResponse.BodyHandler.asString())
+		.sendAsync(request, HttpResponse.BodyHandlers.ofString())
 		.thenApply(HttpResponse::body)
 		.thenAccept(response -> System.out.println("Async response: " + response));
 		

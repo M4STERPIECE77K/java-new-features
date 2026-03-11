@@ -1,3 +1,3 @@
 module J9NewFeatures {
-	requires jdk.incubator.httpclient;
+	requires java.net.http;
 }
